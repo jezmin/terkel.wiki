@@ -1,4 +1,4 @@
-# Git Tutorial
+# Git Tutorial - Getting Started
 
 ## What is Git?
 Git is a distributed revision control and source code management system with an emphasis on speed. Git helps software developers to work together and maintain a complete history of their work.
@@ -29,7 +29,7 @@ Note that all Git commands consist of the command-line program git followed by t
 
 Git stores global configuration settings in a hidden text file located in your home directory. Inspect the file ~/.gitconfig with VI.
 
-Now, let's clone a repository for practice
+Now, let's clone a repository for practice space
 ~~~
 $ cd ~/Desktop/FIRST (or use your gofirst alias)
 
@@ -62,7 +62,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 We see here that the HelloRobotGirls.java file is “untracked”, which means Git doesn’t yet know about it. We can add it using the git add command:
 
 
-There are ways to do this 
+There are two ways to do this 
 
 Method 1:
 ~~~
@@ -116,18 +116,21 @@ Author: Jezmin Pelayo <jezmin@rocknrollrobots25.com>
 Date:   Thu Jun 20 20:00:34 2019 -0800
 
     Add HelloRobotGirls file
+~~~
+
 The commit is identified by a hash, which is a unique string of letters and numbers that Git uses to label the commit and which lets Git retrieve the commit’s changes. In my case, the hash appears as
 
 879392a6bd8dd505f21876869de99d73f40299cc
 but since each hash is unique your result will differ. The hash is often referred to as a “SHA” (pronounced shah) because of the acronym for the Secure Hash Algorithm used to generate it.
 
 ## More Exercises
-Using the touch command, create empty files called foo and bar in your repository directory.
-By using git add foo, add foo to the staging area. Confirm with git status that it worked.
-Using git commit -m and an appropriate message, add foo to the repository.
-By using git add bar, add bar to staging area. Confirm with git status that it worked.
-Now run git commit without the -m option. Use your VI knowledge to add the message “Add bar”, save, and quit.
-Using git log, confirm that the commits made in the previous exercises worked correctly.
+
+* Using the `touch` command, create empty files called `foo` and `bar` in your repository directory.
+* By using `git add foo`, add foo to the staging area. Confirm with `git status` that it worked.
+* Using `git commit -m` and an appropriate message, add foo to the repository.
+* By using `git add bar`, add bar to staging area. Confirm with git status that it worked.
+* Now run git commit without the -m option. Use your VI knowledge to add the message `“Add bar”`, save, and quit.
+* Using `git log`, confirm that the commits made in the previous exercises worked correctly.
 
 
 ## Viewing the diff
@@ -148,27 +151,28 @@ index e69de29..4b5fa63 100644
 @@ -0,0 +1 @@
 System.out.println("Hello, Robot Girls");
 ~~~
-Because the content added in Section 1.3 was empty, here the diff appears simply as an addition:
-
-+System.out.println("Hello, Robot Girls");
 
 We can commit this change by passing the -a option (for “all”) to git commit, which arranges to commit all the changes in currently existing files.
 
-Listing 1.3: Committing changes to all modified files.
-[website (master)]$ git commit -a -m "Add second print line to HelloRobotGirls.java"
+### Committing changes to all modified files
+~~~
+[java-tutorials (master)]$ git commit -a -m "Add second print line to HelloRobotGirls.java"
 [master 03aff34] Add second print line to HelloRobotGirls.java
  1 file changed, 1 insertion(+)
-Note that the -a option includes changes only to files already added to the repository, so when there are new files it’s important to run git add -A as in Section 1.3 to make sure they’re added properly. It’s easy to get in the habit of running git commit -a and forget to add new files explicitly.
+~~~
+Note that the -a option includes changes only to files already added to the repository, so when there are new files it’s important to run git add -A to make sure they’re added properly. It’s easy to get in the habit of running git commit -a and forget to add new files explicitly.
 
 Having added and committed the changes, there’s now no diff:
-
-[website (master)]$ git diff
-[website (master)]$
+~~~
+[java-tutorials (master)]$ git diff
+[java-tutorials (master)]$
+~~~
 (In fact, simply adding the changes is sufficient; running git add -A would also lead to there being no diff. To see the difference between staged changes and the previous version of the repo, use git diff --staged.)
 
 We can confirm that the change went through by running git log:
 
-[website (master)]$ git log
+~~~
+[java-tutorials (master)]$ git log
 commit 03aff34ec4f9690228e057a4252bcca169a868b4
 Author: Jezmin Pelayo <jezmin@rocknrollrobots25.com>
 Date:   Thu Jun 20 20:03:34 2019 -0800
@@ -181,153 +185,79 @@ Author: Jezmin Pelayo <jezmin@rocknrollrobots25.com>
 Date:   Thu Jun 20 20:00:34 2019 -0800
 
     Add HelloRobotGirls file
-
+~~~
 ### Exercises
-Use touch to create an empty file called baz. What happens if you run git commit -am "Add baz"?
-Add baz to the staging area using git add -A, then commit with the message "Add bazz".
-Realizing there’s a typo in your commit message, change bazz to baz using git commit --amend.
-Run git log to get the SHA of the last commit, then view the diff using git show <SHA> to verify that the message was amended properly.
-1.5 Adding an HTML tag
-We’ve now seen all of the major elements involved in the simplest Git workflow, so in this section and the next we’ll review what we’ve done and see how everything fits together. We’ll err on the side of making more frequent commits, representing relatively modest changes, but this isn’t necessarily how you should work in real life (Box 1.5). Still, it’s an excellent foundation, and it will give you a solid base on which to build your own workflow and development practices.
 
-Box 1.5. Commitment issues
+* Use `touch` to create an empty file called `baz`. What happens if you run `git commit -am "Add baz"`?
+* Add `baz` to the staging area using `git add -A`, then commit with the message `"Add bazz"`.
+* Realizing there’s a typo in your commit message, change `bazz` to `baz` using `git commit --amend`.
+* Run `git log` to get the SHA of the last commit, then view the diff using `git show <SHA>` to verify that the message was amended properly.
+
+
+We’ve now seen all of the major elements involved in the simplest Git workflow, so in this section and the next we’ll review what we’ve done and see how everything fits together. We’ll err on the side of making more frequent commits, representing relatively modest changes. It’s an excellent foundation, and it will give you a solid base on which to build your own workflow and development practices.
+
+### Commitment issues
 One common issue when learning Git involves figuring out when to make a commit. Unfortunately, there’s no simple answer, and real-life usage varies considerably (as illustrated in the xkcd comic strip “Git Commit”). My best advice is to make a commit whenever you’ve reached a natural stopping point, or when you’ve made enough changes that you’re starting to worry about losing them. In practice, this can lead to inconsistent results, and it’s common to work for a while and make a large commit and then make a minor unrelated change with a small commit. This mismatch between commit sizes can seem a little weird, but it’s a difficult situation to avoid.
 
-[website (master)]$ atom index.html    # or open index.html
-If you’re not on a Mac (or even if you are), you can open the directory using a graphical file browser and double-clicking the file to open it in the default browser (Figure 1.2). However you open the file, the results should appear approximately as shown in Figure 1.3 and Figure 1.4.
+[java-tutorials (master)]$ vi HelloRobotGirls.java
 
-images/figures/index_filesystem_browser
-Figure 1.2: Viewing index.html in a filesystem browser.
-images/figures/hello_world_atom
-Figure 1.3: The initial HTML file opened in Atom.
-images/figures/hello_world_safari
-Figure 1.4: The initial HTML file viewed in a web browser.
-At this point, we’re ready to make a change, which is to promote “hello, world” from ordinary text to a top-level (Level 1) heading. In HTML, the language of the World Wide Web, the way to do this is with a tag—in this case, the Level 1 header tag h1. Most browsers set h1 tags in a large font, so the text hello, world should look bigger when we’re done. To make the change, replace the current contents of index.html with the contents shown in Listing 1.4. (In this and all other examples of editing text, you’ll learn more if you type in everything by hand instead of copying and pasting.)
+At this point, we’re ready to make as many changes as we want to our program. Use your knowledge of VI to print various lines to console. You can compile and test your program by running the following:
+~~~
+$ javac HelloRobotGirls.java
+$ java HelloRobotGirls
+~~~
 
-Listing 1.4: A top-level heading.
-<h1>hello, world</h1>
-Listing 1.4 shows the basic structure used by most HTML tags. First, there’s an opening tag that looks like <h1>, where the angle brackets < and > surround the tag name (in this case, h1). After the content, there’s a closing tag that’s the same as the opening tag, except with an extra slash after the opening angle bracket: </h1>. (Note that, as with addresses on the World Wide Web, this is a slash, not a backslash (a common confusion humourously referenced in the xkcd comic strip “Trade expert”).)
 
-Upon refreshing the web browser, the index page should appear something like Figure 1.5. As promised, the font size of the text for the top-level heading is bigger (and bolder, too).
-
-images/figures/hello_world_h1
-Figure 1.5: The result of adding an h1 tag.
-As before, we’ll run git status and git diff to learn more about what we’re going to commit to Git, though with experience you’ll come to run these commands only when necessary. The status simply indicates that index.html has been modified:
-
-[website (master)]$ git status
+As before, we’ll run git status and git diff to learn more about what we’re going to commit to Git, though with experience you’ll come to run these commands only when necessary. The status simply indicates that HelloRobotGirls.java has been modified:
+~~~
+[java-tutorials (master)]$ git status
 On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git checkout -- <file>..." to discard changes in working directory)
 
-  modified:   index.html
+  modified:   HelloRobotGirls.java
 
 no changes added to commit (use "git add" and/or "git commit -a")
+
+~~~
 Meanwhile, the diff shows that one line has been deleted (indicated with -) and another added (indicated with +):
 
-[website (master)]$ git diff
-diff --git a/index.html b/index.html
-index 4b5fa63..45d754a 100644
---- a/index.html
-+++ b/index.html
-@@ -1 +1 @@
--hello, world
-+<h1>hello, world</h1>
-As with the Unix diff utility, modified sections of code or markup are shown as close to each other as possible so that it’s clear at a glance what changed.6
+~~~
+[java-tutorials (master)]$ git diff
+~~~
+At this point, we’re ready to commit our changes. We have used both the -a and -m options to commit all pending changes while adding a commit message, but in fact the two can be combined as -am.
 
-At this point, we’re ready to commit our changes. In Listing 1.3 we used both the -a and -m options to commit all pending changes while adding a commit message, but in fact the two can be combined as -am (Listing 1.5).
+### Committing with -am.
+~~~
+[java-tutorials (master)]$ git commit -am "Add an h1 tag"
+Using the -am combination is common in Git usage.
+~~~
 
-Listing 1.5: Committing with -am.
-[website (master)]$ git commit -am "Add an h1 tag"
-Using the -am combination as in Listing 1.5 is common in idiomatic Git usage.
+### Exercises
+The git log command shows only the commit messages, which makes for a compact display but isn’t particularly detailed. Verify by running `git log -p` that the `-p` option shows the full diffs represented by each commit.
 
-1.5.1 Exercises
-The git log command shows only the commit messages, which makes for a compact display but isn’t particularly detailed. Verify by running git log -p that the -p option shows the full diffs represented by each commit.
-Under the h1 tag in Listing 1.4, use the p tag to add a paragraph consisting of the line “Call me Ishmael.” The result should appear as in Figure 1.6. (Don’t worry if you get stuck; we’ll incorporate the answer to this exercise in Section 1.6 (Listing 1.6).)
-images/figures/ishmael_paragraph
-Figure 1.6: The result of adding a short paragraph.
-1.6 Adding HTML structure
-Although the web browser correctly rendered the h1 tag in Figure 1.5, properly formatted HTML pages have more structure than just bare h1 or p tags. In particular, each page should have an html tag consisting of a head and a body (identified with head and body tags, respectively), as well as a “doctype” identifying the document type, which in this case is a particular version of HTML called HTML5. (Don’t worry about these details now; we’ll cover them in more depth in Learn Enough HTML to Be Dangerous.)
+~~~
+$ git log -p
+~~~
 
-Applying these general considerations to index.html leads to the full HTML structure shown in Listing 1.6. This includes the h1 tag from Listing 1.4 and the paragraph tag from Figure 1.6. (The title tag, included inside the head tag, is empty, but in general every page should have a title, and adding one for index.html is left as an exercise (Section 1.6.1).)
+### Summary
+Important commands from this section are summarized in Table below
 
-Listing 1.6: The HTML page with added structure.
- 1 <!DOCTYPE html>
- 2 <html>
- 3   <head>
- 4     <title></title>
- 5   </head>
- 6   <body>
- 7     <h1>hello, world</h1>
- 8     <p>Call me Ishmael.</p>
- 9   </body>
-10 </html>
-Because this is a lot more content than our previous iteration (Listing 1.4), it’s a good idea to go through it line by line:
 
-The document type declaration
-Opening html tag
-Opening head tag
-Opening and closing title tags
-Closing head tag
-Opening body tag
-Top-level heading
-Paragraph from the exercises (Section 1.5.1)
-Closing body tag
-Closing html tag
-As usual, we can see the changes represented by our addition using git diff (Listing 1.7).
 
-Listing 1.7: The diff for adding HTML structure.
-[website (master)]$ git diff
-diff --git a/index.html b/index.html
-index 4b5fa63..afcd202 100644
---- a/index.html
-+++ b/index.html
-@@ -1 +1,10 @@
--<h1>hello, world</h1>
-+<!DOCTYPE html>
-+<html>
-+  <head>
-+    <title></title>
-+  </head>
-+  <body>
-+    <h1>hello, world</h1>
-+    <p>Call me Ishmael.</p>
-+  </body>
-+</html>
-Despite the extensive diffs in Listing 1.7, there are hardly any user-visible differences (Figure 1.7); the only change from Figure 1.6 is a small amount of space above the top-level heading. The structure is much better, though, and brings our page nearly into compliance with the HTML5 standard. (It’s not quite valid, because a nonblank page title is required by the standard; fixing this issue is left as an exercise (Section 1.6.1).)
-
-images/figures/html_structure
-Figure 1.7: Adding HTML structure makes hardly any difference in the appearance.
-Since we haven’t added any files, using git commit -am suffices to commit all the changes (Listing 1.8).
-
-Listing 1.8: The commit to add the HTML structure.
-[website (master)]$ git commit -am "Add some HTML structure"
-1.6.1 Exercises
-Add the title “A whale of a greeting” to index.html. Browsers differ in how they display titles; the result in Google Chrome is shown in Figure 1.8.
-Commit the new title with a commit message of your choice. Verify using git log -p that the change was committed as expected.
-By pasting the contents of Listing 1.6 into an HTML validator, verify that it is not (quite) a valid web page.
-Using the validator, verify that the current index.html (with nonblank page title) is valid.
-images/figures/page_title
-Figure 1.8: The page title displayed in a browser.
-1.7 Summary
-Important commands from this section are summarized in Table 1.1.
-
-Command	Description	Example
-git help	Get help on a command	$ git help push
-git config	Configure Git	$ git config --global …
-source <file>	Activate Bash changes	$ source ~/.bash_profile
-mkdir -p	Make intermediate directories as necessary	$ mkdir -p repos/website
-git status	Show the status of the repository	$ git status
-touch <name>	Create empty file	$ touch foo
-git add -A	Add all files or directories to staging area	$ git add -A
-git add <name>	Add given file or directory to staging area	$ git add foo
-git commit -m	Commit staged changes with a message	$ git commit -m "Add thing"
-git commit -am	Stage and commit changes with a message	$ git commit -am "Add thing"
-git diff	Show diffs between commits, branches, etc.	$ git diff
-git commit --amend	Amend the last commit	$ git commit --amend
-git show <SHA>	Show diff vs. the SHA	$ git show fb738e…
-Table 1.1: Important commands from Chapter 1.
-CONTINUE READING
- LEARN ENOUGH
-THE LE STORY NEWS COURSES LOG IN REGISTER
-ABOUT LEGAL CONTACT
+| Command	| Description	         | Example          |
+| --------------- | ------------------------ |------------------ |
+| `git help`	| Get help on a command	 | `$ git help push` |
+| `git config`	| Configure Git	         | `$ git config --global …` |
+| `source <file>`	| Activate Bash changes	 | `$ source ~/.bash_profile` |
+| `mkdir -p`	| Make intermediate directories as necessary	| `$ mkdir -p java-tutorials/basics` |
+| `git status`	| Show the status of the repository	| `$ git status` |
+| `touch <name>`	| Create empty file	| `$ touch foo` |
+| `git add -A`	| Add all files or directories to staging area	| `$ git add -A` |
+| `git add <name>` | Add given file or directory to staging area	| `$ git add foo` |
+| `git commit -m`	| Commit staged changes with a message	| `$ git commit -m "Add thing"` |
+| `git commit -am`	| Stage and commit changes with a message	| `$ git commit -am "Add thing"` |
+| `git diff`	| Show diffs between commits, branches, etc.	| `$ git diff` |
+| `git commit --amend`	| Amend the last commit	| `$ git commit --amend` |
+| `git show <SHA>`	| Show diff vs. the SHA	| `$ git show fb738e…` |
